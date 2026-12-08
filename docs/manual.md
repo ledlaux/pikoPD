@@ -1,11 +1,10 @@
-# PikoPD Manual 
+# picoPdall Manual
 
+This project brings Pure Data (Pd) to Raspberry Pi Pico boards, providing an easily configurable hardware abstraction layer for building embedded audio and MIDI applications using Pd patches.
 
-PikoPD project automates building **Pd patches** (`.pd`) into a **UF2** firmware using **hvcc** compiler and **Raspberry Pi Pico C/C++ SDK**. 
+Hardware is configured through a simple JSON file, where you define pins, peripherals, and board features. The Python-based build system combines CMake, hvcc compiler, and picotool to automate the entire workflow — from patch conversion and code generation to firmware compilation and flashing the board.
 
-The goal of this project is to develop an interface between the Raspberry Pi Pico, its peripherals (such as knobs, buttons, sensors), and Pure Data, providing an interactive workflow for creating embedded audio and MIDI tools.
-
-PikoPD supports hvcc-compatible vanilla Pd objects and heavylib objects, such as hv.osc~ and hv.lfo~.
+Project supports hvcc-compatible vanilla Pd objects and heavylib objects, such as hv.osc~ and hv.lfo~.
 
 
 ## Table of Contents
@@ -133,7 +132,7 @@ sudo make install
 ```
 # Architecture
 
-`pikoPD` separates audio processing from hardware control by using both cores of the Raspberry Pi PICO/PICO2:
+Audio processing is separated from hardware control by using both cores of the Raspberry Pi PICO/PICO2:
 
 ### Core 0 — Hardware & Control
 * Reads buttons, sensors, GPIO, and analog inputs using polling and PIO.
@@ -149,7 +148,7 @@ sudo make install
 
 # Project Configuration
 
-- PikoPD supports hvcc-compatible vanilla Pd objects and heavylib objects, such as hv.osc~ and hv.lfo~.
+- picoPdall supports hvcc-compatible vanilla Pd objects and heavylib objects, such as hv.osc~ and hv.lfo~.
 - Check Pd patch examples in the folder.
 - The `[s @hv_param]` and `[r @hv_param]` object names must exactly match (case-sensitive) names defined in the config file.
 - The script automatically includes objects present in the patch and ignores unconnected.
@@ -162,7 +161,7 @@ workspace/
 ├── pico-sdk/
 │   └── pico-extras/
 ├── picotool/
-├── pikoPD/
+├── picopdall/
 │   ├── docs/
 │   ├── lib/
 │   │   └── heavylib/
@@ -176,13 +175,13 @@ workspace/
 │   │   ├── src/             
 │   │   └── CMakeLists.txt  
 │   ├── board.json         # user config file
-│   └── pikopd.py          # pikoPD script
+│   └── picopdall.py          # PicoPdall build script
 
 ```
 
 ## Build
 
-pikopd.py
+picopdall.py
 
 - Converts Pure Data (`.pd`) patch to C code via **hvcc** compiler
 - Copies config files into project folder from `/src`
@@ -195,7 +194,7 @@ pikopd.py
 Enter bootloader mode by holding device boot button
 
 ```
-python3 pikopd.py patches/heavy.pd project_name 
+python3 picopdall.py patches/heavy.pd project_name 
 
 optional arguments:
   -h, --help           Show help message and exit
@@ -310,7 +309,7 @@ TOUCH: capacitive gpio pin sends a Pd bang when touched and a 0 when released. S
 
 ## DAC 
 
-pikoPD supports two external 12-bit DACs:
+Supports two external 12-bit DACs:
 
 - **MCP4725** – Single-channel I2C DAC.
 - **MCP4822** – Dual-channel SPI DAC.
@@ -399,7 +398,7 @@ Use `[s name @hv_param]` with the names defined in `board.json`, for example:
 
 ## LED 
 
-PikoPD boards support 4 LED modes.
+Supports 4 LED modes.
 
 - **pd** – Maps a Pure Data `[send]` object directly to the LED.
 - **status** – LED turns on when the board is powered and working correctly.
@@ -433,7 +432,7 @@ Use `[pack f f]` object before `[s ledRGB]` to send 2 values.
 
 ## Joystick 
 
-PikoPD supports 2 joystick connection (each uses 2 adc pins), which can output values in either **regular** or **MIDI 1–127** range.
+Supports 2 joystick connection (each uses 2 adc pins), which can output values in either **regular** or **MIDI 1–127** range.
 
 
 ```json
@@ -444,7 +443,7 @@ PikoPD supports 2 joystick connection (each uses 2 adc pins), which can output v
 
 ## Encoder
 
-PikoPD supports 4 incremental rotary encoders 
+Supports 4 incremental rotary encoders. 
 
 ```json
 "encoders": [
@@ -452,7 +451,7 @@ PikoPD supports 4 incremental rotary encoders
 ]
 ```
 
-Use this construct in your patch from [encoder.pd](https://github.com/ledlaux/pikoPD/blob/main/patches/encoder.pd):
+Use this construct in your patch from [encoder.pd](https://github.com/ledlaux/picopdall/blob/main/patches/encoder.pd):
 
 - `[r enc @hv_param]` receives incremental encoder changes -1 / +1   
 - The value is accumulated using `[f]` and `[+]`
@@ -471,7 +470,7 @@ Use this construct in your patch from [encoder.pd](https://github.com/ledlaux/pi
       ]
     }
 ```
-PikoPD supports up to 4 MPR121 capacitive touch sensor devices on each of the i2c buses. To use two or more MPR121 on the same i2c bus you will have to physically change it's adress and set *addr_index*: 
+Supports up to 4 MPR121 capacitive touch sensor devices on each of the i2c buses. To use two or more MPR121 on the same i2c bus you will have to physically change it's adress and set *addr_index*: 
 
 1. 0x5A,
 2. 0x5B,
@@ -493,7 +492,7 @@ To use this sensor in the Pd  patch create `[r pad1 @hv_param]` object for each 
     }
  ```
 
-PikoPD supports multiple HC-SR04 ultrasonic distance sensors. Use object `[r distance @hv_param]`.
+Supports multiple HC-SR04 ultrasonic distance sensors. Use object `[r distance @hv_param]`.
 
 
 ### CNY70 – Optical 
@@ -589,7 +588,7 @@ Wire colours can vary between load cells. Always check your load cell's datashee
     },
 ```
 
-PikoPD supports SSD1306 display. There are 2 modes which can be set in `board.json`:
+Supports SSD1306 display. There are 2 modes which can be set in `board.json`:
 
 1. console - outputs adjusted parameter [print] object float value.
 2. pd - outputs 4 [s screen @hv_param] object float values as 2x2 dashboard. Add index 1-4 to the object name.
@@ -597,7 +596,7 @@ PikoPD supports SSD1306 display. There are 2 modes which can be set in `board.js
 # MIDI 
 
 ```json
-"midi_mode": "usb"     // Usb midi device "PikoPD"
+"midi_mode": "usb"     // Usb midi device "picoPdall"
 "midi_mode": "uart"    // Default pins tx 0, rx 1 
 "midi_mode": "host"    // Use otg cable to power pico and usb midi device
 ```
@@ -639,13 +638,13 @@ Check example in the patch folder.
 
 Sample loading works despite the limitations. Here is a [tutorial](https://www.youtube.com/watch?v=0qgkYWsYdTo) for a sample loading using Plugdata.
 
-By design, hvcc-generated code stores samples in float arrays in RAM. PikoPD applies a patch to store them in flash memory, making it possible to load more.
+By design, hvcc-generated code stores samples in float arrays in RAM, so patch is applied to store them in the flash memory, making it possible to load more.
 
 ## Audio Input and FX
 
 Raspberry Pico can't sample audio with builtin analog to digital converters, so Pd `[adc]` object will not work without an external hardware.   
 
-Some successful audio input test example using **PCM1802** (**PCM1808** also should work) and Pd can be found in the [experimental](https://github.com/ledlaux/pikoPD/tree/develop/experimental/audio_input/pcm1802) folder. 
+Some successful audio input test example using **PCM1802** (**PCM1808** also should work) and Pd can be found in the [experimental](https://github.com/ledlaux/picopdall/tree/develop/experimental/audio_input/pcm1802) folder. 
 
 This is not yet fully integrated in the main project and needs separate project build because of the tricky pio and dma settings. Hope to integrate it fully in the future updates, because it is the most requested feature.
 
@@ -660,7 +659,7 @@ Keep the **Master Limiter** enabled, and don't forget to use `[clip~ -1 1]` in y
 ```json
   "console": true
 ```
-Debug console will also output Pd [print] objects, which are parsed automatically. Use it moderately, because it can [crash](https://github.com/ledlaux/pikoPD/issues/25) app with rapid messages from midi knob CC. It happens on RP2350 but not on RP2040.   
+Debug console will also output Pd [print] objects, which are parsed automatically. Use it moderately, because it can [crash](https://github.com/ledlaux/picopdall/issues/25) app with rapid messages from midi knob CC. It happens on RP2350 but not on RP2040.   
 
 If the WEB mode is ON [print] objects are disabled to see regular Pico serial console prints for debugging WiFi connection (need to find a better solution). 
 
@@ -674,7 +673,7 @@ Works on pico_w and should work on pico_2w (not tested yet).
     "active_mode": 0,
     "ap": {
       "mode_id": 0,
-      "ssid": "pikoPD",
+      "ssid": "picoPdall",
       "password": "12345678"
     },
     "sta": {
@@ -682,13 +681,13 @@ Works on pico_w and should work on pico_2w (not tested yet).
       "ssid": "",
       "password": ""
     },
-    "mdns_name": "pikopd",
+    "mdns_name": "picopdall",
     "http_port": 80,
     "osc_enabled": false,
     "osc_port": 8000
   }
 ```
-These are very experimental features. Some examples: https://github.com/ledlaux/pikoPD/discussions/12.
+These are very experimental features. Some examples: https://github.com/ledlaux/picopdall/discussions/12.
 
 See `patches/web.pd`
 
@@ -697,14 +696,14 @@ See `patches/web.pd`
 
 At this test stage only one slider is enabled in WEB UI which sends values to web1 object inside Pd.   
 
-After device connects to wifi open pikopd.local in the browser. 
+After device connects to wifi open picopdall.local in the browser. 
 
 For creating custom WEB UI use the library `/lib/pico-w-webserver`. Edit `index.shtml` and than run `makefsdata.py`.   
 After that put generated `htmldata.c` inside `/src/web` and rebuild. 
 
 ## OSC
 - To receive OSC messages on port 8000 use Pd objects with keyword OSC - [r osc @hv_param]  
-- To send messages from the pikoPD device on port 8001 use [s osc @hv_param]
+- To send messages from the picoPdall device on port 8001 use [s osc @hv_param]
 
 Parameter and Event names may only contain alphanumeric characters or underscore (r osc1 @hv_param not /ch/osc1).
 
@@ -712,16 +711,16 @@ To test OSC use the Pd patch `oscNetsendReceive.pd` in /tools.
 
 # WEB Config Tool
 
-I started to develop interactive hardware config tool for the pikoPD projects which is available online:
-https://ledlaux.github.io/pikoPD/
+I started to develop interactive hardware config tool for this project which is available online:
+https://ledlaux.github.io/picopdall/
 
 You can upload your .pd patch and configuration tool helps map controls to the corresponding patch receivers and senders. 
 Click a pin on the board and add a component, or drag a Pd object tag directly onto a pin to asign.
 Some of the hardware objects like enc (encoder) are automatically recognized and placed in the inputs category.     
-Finaly export the board.json and place it in the pikoPD folder.      
+Finaly export the board.json and place it in the picoPdall folder.      
 
 This tool still needs further development, and unfortunately I don't have the time or capacity to work on it right now. 
-In the future, it could evolve into a hub for sharing custom user firmwares and a playful educational tool for exploring and interacting with pikoPD projects.
+In the future, it could evolve into a hub for sharing custom user firmwares and a playful educational tool for exploring and interacting with picoPdall projects.
 
 # Useful Links
 
