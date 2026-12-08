@@ -3,7 +3,7 @@ cmake_minimum_required(VERSION 3.13)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-project(pikopd C CXX ASM)
+project(picopdall C CXX ASM)
 
 # ==============================================================================
 # SDK Import & Initialization
@@ -95,13 +95,13 @@ list(REMOVE_ITEM ALL_SOURCES "${CMAKE_CURRENT_LIST_DIR}/htmldata.c")
 # ==============================================================================
 # Target Setup & Compile Definitions
 # ==============================================================================
-add_executable(pikopd ${ALL_SOURCES})
+add_executable(picopdall ${ALL_SOURCES})
 
 
 # Explicit suffix mapping prevents conflicts during pico_add_extra_outputs
-set_target_properties(pikopd PROPERTIES SUFFIX ".elf")
+set_target_properties(picopdall PROPERTIES SUFFIX ".elf")
 
-target_include_directories(pikopd PRIVATE
+target_include_directories(picopdall PRIVATE
     "${CMAKE_CURRENT_LIST_DIR}/src"
     "${CMAKE_CURRENT_LIST_DIR}/src/usb"
     "${CMAKE_CURRENT_LIST_DIR}/src/sensors"  
@@ -113,11 +113,11 @@ target_include_directories(pikopd PRIVATE
     $<$<BOOL:${WEB}>:${CMAKE_CURRENT_LIST_DIR}/src/web>
 )
 
-target_include_directories(pikopd PRIVATE
+target_include_directories(picopdall PRIVATE
     ${CMAKE_CURRENT_LIST_DIR}
 )
 
-target_compile_definitions(pikopd PRIVATE
+target_compile_definitions(picopdall PRIVATE
     CFG_TUSB_MCU=OPT_MCU_RP2040
     HV_UNIX=1
     PICO_STDIO_USB_CONNECT_WAIT_TIMEOUT_MS=2000
@@ -134,18 +134,18 @@ target_compile_definitions(pikopd PRIVATE
 )
 
 if(WIFI_SSID)
-    target_compile_definitions(pikopd PRIVATE WIFI_SSID=\"${WIFI_SSID}\")
+    target_compile_definitions(picopdall PRIVATE WIFI_SSID=\"${WIFI_SSID}\")
 endif()
 
 if(WIFI_PASSWORD)
-    target_compile_definitions(pikopd PRIVATE WIFI_PASSWORD=\"${WIFI_PASSWORD}\")
+    target_compile_definitions(picopdall PRIVATE WIFI_PASSWORD=\"${WIFI_PASSWORD}\")
 endif()
 
 if(MDNS_NAME)
-    target_compile_definitions(pikopd PRIVATE MDNS_NAME=\"${MDNS_NAME}\")
+    target_compile_definitions(picopdall PRIVATE MDNS_NAME=\"${MDNS_NAME}\")
 endif()
 
-target_compile_options(pikopd PRIVATE -O3 -ffast-math)
+target_compile_options(picopdall PRIVATE -O3 -ffast-math)
 
 # ==============================================================================
 # Peripherals & Sensors
@@ -153,37 +153,37 @@ target_compile_options(pikopd PRIVATE -O3 -ffast-math)
 set(DISTANCE_SENSOR_PATH "${CMAKE_CURRENT_LIST_DIR}/../lib/pico-distance-sensor")
 
 if(ENABLE_DISTANCE_SENSOR)
-    target_compile_definitions(pikopd PRIVATE DISTANCE_SENSOR_ENABLED=1)
+    target_compile_definitions(picopdall PRIVATE DISTANCE_SENSOR_ENABLED=1)
 
     add_subdirectory(${DISTANCE_SENSOR_PATH} pico_distance_sensor)
 
     pico_generate_pio_header(
-        pikopd
+        picopdall
         ${CMAKE_CURRENT_LIST_DIR}/hc-sr04.pio
     )
 
-    target_link_libraries(pikopd PRIVATE distance-sensor)
+    target_link_libraries(picopdall PRIVATE distance-sensor)
 else()
-    target_compile_definitions(pikopd PRIVATE DISTANCE_SENSOR_ENABLED=0)
+    target_compile_definitions(picopdall PRIVATE DISTANCE_SENSOR_ENABLED=0)
 endif()
 
-target_include_directories(pikopd PRIVATE "${DISTANCE_SENSOR_PATH}/include")
+target_include_directories(picopdall PRIVATE "${DISTANCE_SENSOR_PATH}/include")
 
 if(PICO_ZERO_BOARD)
-    target_compile_definitions(pikopd PRIVATE PICO_ZERO=1)
+    target_compile_definitions(picopdall PRIVATE PICO_ZERO=1)
 
     pico_generate_pio_header(
-        pikopd
+        picopdall
         ${CMAKE_CURRENT_LIST_DIR}/ws2812.pio
     )
 
-    target_link_libraries(pikopd PRIVATE hardware_pio)
+    target_link_libraries(picopdall PRIVATE hardware_pio)
 endif()
 
 # ==============================================================================
 # Linking & Pico SDK Outputs
 # ==============================================================================
-target_link_libraries(pikopd PRIVATE
+target_link_libraries(picopdall PRIVATE
     pico_stdlib
     pico_audio_i2s
     pico_audio_pwm
@@ -196,35 +196,35 @@ target_link_libraries(pikopd PRIVATE
 )
 
 if(MCP4822_ENABLED)
-    target_link_libraries(pikopd PRIVATE hardware_spi)
+    target_link_libraries(picopdall PRIVATE hardware_spi)
 endif()
 
 if(NOT WEB)
-    target_link_libraries(pikopd PRIVATE
+    target_link_libraries(picopdall PRIVATE
         ${USB_LIB}
         tinyusb_board
     )
 endif()
 
 if("${PICO_BOARD}" STREQUAL "pico_w")
-    target_compile_definitions(pikopd PRIVATE PICO_W=1)
+    target_compile_definitions(picopdall PRIVATE PICO_W=1)
 elseif("${PICO_BOARD}" STREQUAL "pico2_w")
-    target_compile_definitions(pikopd PRIVATE PICO2_W=1)
+    target_compile_definitions(picopdall PRIVATE PICO2_W=1)
 endif()
 
 if("${PICO_BOARD}" STREQUAL "pico_w" OR "${PICO_BOARD}" STREQUAL "pico2_w")
     if(WEB)
-        target_link_libraries(pikopd PRIVATE
+        target_link_libraries(picopdall PRIVATE
             pico_cyw43_arch_lwip_threadsafe_background
             pico_lwip_http
             pico_lwip_mdns
         )
     else()
-        target_link_libraries(pikopd PRIVATE pico_cyw43_arch_none)
+        target_link_libraries(picopdall PRIVATE pico_cyw43_arch_none)
     endif()
 endif()
 
-pico_enable_stdio_usb(pikopd $<BOOL:${WEB}>)
-pico_enable_stdio_uart(pikopd 0)
+pico_enable_stdio_usb(picopdall $<BOOL:${WEB}>)
+pico_enable_stdio_uart(picopdall 0)
 
-pico_add_extra_outputs(pikopd)
+pico_add_extra_outputs(picopdall)
