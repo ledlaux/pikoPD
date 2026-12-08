@@ -27,13 +27,13 @@ extern "C" {
 #include "pico/cyw43_arch.h"
 
 #ifndef WIFI_SSID
-#define WIFI_SSID "pikoPD"
+#define WIFI_SSID "picoPdall"
 #endif
 #ifndef WIFI_PASSWORD
 #define WIFI_PASSWORD "12345678"
 #endif
 #ifndef MDNS_NAME
-#define MDNS_NAME "pikopd"
+#define MDNS_NAME "picopdall"
 #endif
 
 #ifndef OSC_ENABLED
