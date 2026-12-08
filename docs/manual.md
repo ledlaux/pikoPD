@@ -175,7 +175,7 @@ workspace/
 │   │   ├── src/             
 │   │   └── CMakeLists.txt  
 │   ├── board.json         # user config file
-│   └── picopdall.py          # PicoPdall build script
+│   └── picopdall.py          # picoPdall build script
 
 ```
 
