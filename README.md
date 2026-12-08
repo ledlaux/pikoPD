@@ -45,7 +45,7 @@ Supports Raspberry Pi Pico boards based on the RP2040 and RP2350, including Wi-F
 
 # Architecture
 
-picoPdall takes advantage of the Pico and Pico 2 multicore processing:
+picoPdall takes advantage of the Raspberry Pico multicore processing:
 
 ### Core 0 — Hardware & Control
 * Reads buttons, sensors, GPIO, and analog inputs using polling and PIO.
