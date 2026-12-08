@@ -215,8 +215,8 @@ bool init_wifi() {
     // ssi_init();
 
     mdns_resp_init();
-    mdns_resp_add_netif(netif_default, "pikopd");
-    mdns_resp_add_service(netif_default, "piko-control", "_http", DNSSD_PROTO_UDP, 80, NULL, NULL);
+    mdns_resp_add_netif(netif_default, "picopdall");
+    mdns_resp_add_service(netif_default, "picopdall-control", "_http", DNSSD_PROTO_UDP, 80, NULL, NULL);
     mdns_resp_announce(netif_default);
 
     osc_out_pcb = udp_new();
