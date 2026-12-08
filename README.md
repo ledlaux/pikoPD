@@ -1,4 +1,4 @@
-# pikoPD — Pure Data in Your Pocket
+# picoPdall — Pure Data in Your Pocket
 
 This project brings **Pure Data (Pd)** to Raspberry Pi Pico boards, providing an easily configurable hardware abstraction layer for building embedded audio and MIDI applications using Pd patches.
 
@@ -6,13 +6,13 @@ Hardware is configured through a simple JSON file, where you define pins, periph
 
 This started as a hobby project to learn Pure Data and the Raspberry Pi Pico C/C++ SDK. I use AI to help with coding, but spend a lot of time testing and refining everything on actual hardware.
 
-I’ve received some positive feedback from educators around the world who have tested this project in the classroom. Hope that pikoPD will continue to grow and become a useful and accessible tool for learning Pure Data and embedded programming.
+I’ve received some positive feedback from educators around the world who have tested this project in the classroom. Hope that picoPdall will continue to grow and become a useful and accessible tool for learning Pure Data and embedded programming.
 
 With the core system in place, future development is focused on optimisation, expanding features, and supporting additional hardware. And of course making interesting examples and tutorials.
 
 Contributions, ideas, and feedback are welcome! Feel free to open an issue or start a discussion.
 
-For detailed instructions, see the [pikoPD manual](https://github.com/ledlaux/pikoPD/blob/main/docs/manual.md).
+For detailed instructions, see the [picoPdall manual](https://github.com/ledlaux/picoPdallall/blob/main/docs/manual.md).
 
 ## Features
 
@@ -45,7 +45,7 @@ Supports Raspberry Pi Pico boards based on the RP2040 and RP2350, including Wi-F
 
 # Architecture
 
-PikoPD takes advantage of the Pico and Pico 2 multicore processing:
+picoPdall takes advantage of the Pico and Pico 2 multicore processing:
 
 ### Core 0 — Hardware & Control
 * Reads buttons, sensors, GPIO, and analog inputs using polling and PIO.
@@ -69,11 +69,11 @@ PikoPD takes advantage of the Pico and Pico 2 multicore processing:
 - pico-extras
 - picotool
 
-Toolchain setup instructions can be found in the [manual](https://github.com/ledlaux/pikoPD/blob/main/docs/manual.md).
+Toolchain setup instructions can be found in the [manual](https://github.com/ledlaux/picoPdall/blob/main/docs/manual.md).
 
 ## Configuration
 
-- Hardware configuration is done using `board.json` file or interactive [web config tool](https://ledlaux.github.io/pikoPD).
+- Hardware configuration is done using `board.json` file or interactive [web config tool](https://ledlaux.github.io/picoPdall).
 - The `[s @hv_param]` and `[r @hv_param]` object names must exactly match (case-sensitive) names defined in the config file.
 - The script includes objects present in the patch and ignores unconnected. But it is recommended to remove unused items from config.
 - Debug console, when enabled, will also output Pd `[print]` objects. Use it moderately, because it can freeze device.
@@ -83,7 +83,7 @@ Toolchain setup instructions can be found in the [manual](https://github.com/led
  
 ## Build
 
-pikopd.py
+picoPdall.py
 
 - Converts Pure Data (`.pd`) patch to C code via **hvcc** compiler
 - Copies config files into project folder from `/src`
@@ -96,7 +96,7 @@ pikopd.py
 ### Usage
 
 ```
-python3 pikopd.py patches/heavy.pd project_name -f
+python3 picoPdall.py patches/heavy.pd project_name -f
 
 optional arguments:
   -h, --help           Show help message and exit
@@ -110,7 +110,7 @@ optional arguments:
   
 ## Sample loading
 
-Here is a [tutorial](https://www.youtube.com/watch?v=0qgkYWsYdTo) for a sample loading using Plugdata app. Also check example [patch](https://github.com/ledlaux/pikoPD/blob/develop/patches/sample_drums_MPR121.pd).
+Here is a [tutorial](https://www.youtube.com/watch?v=0qgkYWsYdTo) for a sample loading using Plugdata app. Also check example [patch](https://github.com/ledlaux/picoPdall/blob/develop/patches/sample_drums_MPR121.pd).
 
 Video of using MPR121 with samples loaded in Pd on RP2040:  
 
@@ -120,7 +120,7 @@ https://github.com/user-attachments/assets/2db6b777-098d-49f5-b9c8-0d9d2602aadc
 
 Raspberry Pico can't sample audio with builtin analog to digital converters, so Pd `[adc]` object will not work without an external hardware.   
 
-Some successful audio input test example using **PCM1802** (**PCM1808** also should work) and Pd can be found in the [experimental](https://github.com/ledlaux/pikoPD/tree/develop/experimental/audio_input/pcm1802) folder. 
+Some successful audio input test example using **PCM1802** (**PCM1808** also should work) and Pd can be found in the [experimental](https://github.com/ledlaux/picoPdall/tree/develop/experimental/audio_input/pcm1802) folder. 
 
 This is not yet fully integrated in the main project and needs separate project build because of the tricky pio and dma settings. Hope to integrate it fully in the future updates, because it is the most requested feature.
 
@@ -155,14 +155,14 @@ The patch includes three `[print]` objects that send normalized values (`0.0–1
 
 # WEB Config Tool
 
-I started to develop interactive hardware config tool for the pikoPD projects which is available online:
-https://ledlaux.github.io/pikoPD/
+I started to develop interactive hardware config tool for the picoPdall projects which is available online:
+https://ledlaux.github.io/picoPdall/
 
 You can upload your .pd patch and map controls to the corresponding patch receivers and senders. 
 Click a pin on the board to add a component, or drag a Pd object tag directly onto a pin to assign.
 Some of the hardware objects like enc (encoder) are automatically recognized and placed in the corresponding category. Finally export the board.json.    
 
-This tool still needs further development. In the near future, it could evolve into a community for sharing custom user firmwares and a playful educational tool for exploring and interacting with pikoPD projects.
+This tool still needs further development. In the near future, it could evolve into a community for sharing custom user firmwares and a playful educational tool for exploring and interacting with picoPdall projects.
 
 
 
