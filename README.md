@@ -12,7 +12,7 @@ With the core system in place, future development is focused on optimisation, ex
 
 Contributions, ideas, and feedback are welcome! Feel free to open an issue or start a discussion.
 
-For detailed instructions, see the [manual](https://github.com/ledlaux/picopdall/blob/main/docs/manual.md).
+For detailed instructions, check the [manual](https://github.com/ledlaux/picopdall/blob/main/docs/manual.md).
 
 ## Features
 
