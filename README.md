@@ -12,7 +12,7 @@ With the core system in place, future development is focused on optimisation, ex
 
 Contributions, ideas, and feedback are welcome! Feel free to open an issue or start a discussion.
 
-For detailed instructions, see the [picoPdall manual](https://github.com/ledlaux/picoPdallall/blob/main/docs/manual.md).
+For detailed instructions, see the [picoPdall manual](https://github.com/ledlaux/picopdall/blob/main/docs/manual.md).
 
 ## Features
 
@@ -69,11 +69,11 @@ picoPdall takes advantage of the Pico and Pico 2 multicore processing:
 - pico-extras
 - picotool
 
-Toolchain setup instructions can be found in the [manual](https://github.com/ledlaux/picoPdall/blob/main/docs/manual.md).
+Toolchain setup instructions can be found in the [manual](https://github.com/ledlaux/picopdall/blob/main/docs/manual.md).
 
 ## Configuration
 
-- Hardware configuration is done using `board.json` file or interactive [web config tool](https://ledlaux.github.io/picoPdall).
+- Hardware configuration is done using `board.json` file or interactive [web config tool](https://ledlaux.github.io/picopdall).
 - The `[s @hv_param]` and `[r @hv_param]` object names must exactly match (case-sensitive) names defined in the config file.
 - The script includes objects present in the patch and ignores unconnected. But it is recommended to remove unused items from config.
 - Debug console, when enabled, will also output Pd `[print]` objects. Use it moderately, because it can freeze device.
@@ -83,7 +83,7 @@ Toolchain setup instructions can be found in the [manual](https://github.com/led
  
 ## Build
 
-picoPdall.py
+picopdall.py
 
 - Converts Pure Data (`.pd`) patch to C code via **hvcc** compiler
 - Copies config files into project folder from `/src`
@@ -96,7 +96,7 @@ picoPdall.py
 ### Usage
 
 ```
-python3 picoPdall.py patches/heavy.pd project_name -f
+python3 picopdall.py patches/heavy.pd project_name -f
 
 optional arguments:
   -h, --help           Show help message and exit
@@ -110,7 +110,7 @@ optional arguments:
   
 ## Sample loading
 
-Here is a [tutorial](https://www.youtube.com/watch?v=0qgkYWsYdTo) for a sample loading using Plugdata app. Also check example [patch](https://github.com/ledlaux/picoPdall/blob/develop/patches/sample_drums_MPR121.pd).
+Here is a [tutorial](https://www.youtube.com/watch?v=0qgkYWsYdTo) for a sample loading using Plugdata app. Also check example [patch](https://github.com/ledlaux/picopdall/blob/develop/patches/sample_drums_MPR121.pd).
 
 Video of using MPR121 with samples loaded in Pd on RP2040:  
 
@@ -120,7 +120,7 @@ https://github.com/user-attachments/assets/2db6b777-098d-49f5-b9c8-0d9d2602aadc
 
 Raspberry Pico can't sample audio with builtin analog to digital converters, so Pd `[adc]` object will not work without an external hardware.   
 
-Some successful audio input test example using **PCM1802** (**PCM1808** also should work) and Pd can be found in the [experimental](https://github.com/ledlaux/picoPdall/tree/develop/experimental/audio_input/pcm1802) folder. 
+Some successful audio input test example using **PCM1802** (**PCM1808** also should work) and Pd can be found in the [experimental](https://github.com/ledlaux/picopdall/tree/develop/experimental/audio_input/pcm1802) folder. 
 
 This is not yet fully integrated in the main project and needs separate project build because of the tricky pio and dma settings. Hope to integrate it fully in the future updates, because it is the most requested feature.
 
@@ -156,7 +156,7 @@ The patch includes three `[print]` objects that send normalized values (`0.0–1
 # WEB Config Tool
 
 I started to develop interactive hardware config tool for the picoPdall projects which is available online:
-https://ledlaux.github.io/picoPdall/
+https://ledlaux.github.io/picopdall/
 
 You can upload your .pd patch and map controls to the corresponding patch receivers and senders. 
 Click a pin on the board to add a component, or drag a Pd object tag directly onto a pin to assign.
