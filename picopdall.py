@@ -45,7 +45,7 @@ class PicoUF2Generator:
         if self.verbose:
             return
 
-       logo = r"""
+        logo = r"""
        ____  _            ____  ____        _ _ 
       |  _ \(_) ___ ___  |  _ \|  _ \  __ _| | |
       | |_) | |/ __/ _ \ | |_) | | | |/ _` | | |
