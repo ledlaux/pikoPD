@@ -161,7 +161,7 @@ workspace/
 ├── pico-sdk/
 │   └── pico-extras/
 ├── picotool/
-├── picopdall/
+├── picoPdall/
 │   ├── docs/
 │   ├── lib/
 │   │   └── heavylib/
@@ -451,7 +451,7 @@ Supports 4 incremental rotary encoders.
 ]
 ```
 
-Use this construct in your patch from [encoder.pd](https://github.com/ledlaux/picopdall/blob/main/patches/encoder.pd):
+Use this construct in your patch from [encoder.pd](https://github.com/ledlaux/picoPdall/blob/main/patches/encoder.pd):
 
 - `[r enc @hv_param]` receives incremental encoder changes -1 / +1   
 - The value is accumulated using `[f]` and `[+]`
@@ -644,7 +644,7 @@ By design, hvcc-generated code stores samples in float arrays in RAM, so patch i
 
 Raspberry Pico can't sample audio with builtin analog to digital converters, so Pd `[adc]` object will not work without an external hardware.   
 
-Some successful audio input test example using **PCM1802** (**PCM1808** also should work) and Pd can be found in the [experimental](https://github.com/ledlaux/picopdall/tree/develop/experimental/audio_input/pcm1802) folder. 
+Some successful audio input test example using **PCM1802** (**PCM1808** also should work) and Pd can be found in the [experimental](https://github.com/ledlaux/picoPdall/tree/develop/experimental/audio_input/pcm1802) folder. 
 
 This is not yet fully integrated in the main project and needs separate project build because of the tricky pio and dma settings. Hope to integrate it fully in the future updates, because it is the most requested feature.
 
@@ -659,7 +659,7 @@ Keep the **Master Limiter** enabled, and don't forget to use `[clip~ -1 1]` in y
 ```json
   "console": true
 ```
-Debug console will also output Pd [print] objects, which are parsed automatically. Use it moderately, because it can [crash](https://github.com/ledlaux/picopdall/issues/25) app with rapid messages from midi knob CC. It happens on RP2350 but not on RP2040.   
+Debug console will also output Pd [print] objects, which are parsed automatically. Use it moderately, because it can [crash](https://github.com/ledlaux/picoPdall/issues/25) app with rapid messages from midi knob CC. It happens on RP2350 but not on RP2040.   
 
 If the WEB mode is ON [print] objects are disabled to see regular Pico serial console prints for debugging WiFi connection (need to find a better solution). 
 
@@ -687,7 +687,7 @@ Works on pico_w and should work on pico_2w (not tested yet).
     "osc_port": 8000
   }
 ```
-These are very experimental features. Some examples: https://github.com/ledlaux/picopdall/discussions/12.
+These are very experimental features. Some examples: https://github.com/ledlaux/picoPdall/discussions/12.
 
 See `patches/web.pd`
 
@@ -712,7 +712,7 @@ To test OSC use the Pd patch `oscNetsendReceive.pd` in /tools.
 # WEB Config Tool
 
 I started to develop interactive hardware config tool for this project which is available online:
-https://ledlaux.github.io/picopdall/
+https://ledlaux.github.io/picoPdall/
 
 You can upload your .pd patch and configuration tool helps map controls to the corresponding patch receivers and senders. 
 Click a pin on the board and add a component, or drag a Pd object tag directly onto a pin to asign.
