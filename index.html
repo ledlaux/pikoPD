@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-    <title>pikoPD | Config tool DEMO</title>
+    <title>picoPdall | Config tool </title>
     <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
     <style>
         :root { 
@@ -657,7 +657,7 @@
  <nav>
     <div style="flex: 1; display: flex; align-items: center; padding-left: 20px; cursor: pointer;" >
         <span style="color: var(--accent); font-weight: bold; font-size: 13px; letter-spacing: 1px;">
-            pikoPD <span style="color: #666; font-size: 10px; margin-left: 5px;">demo</span>
+            picoPdall <span style="color: #666; font-size: 10px; margin-left: 5px;"> config</span>
         </span>
     </div>
     <div style="display: flex; gap: 30px;">
@@ -667,14 +667,14 @@
         <a onclick="showPage('about-page')" id="nav-about" class="nav-item">About</a> -->
     </div>
     <div style="flex: 1; display: flex; justify-content: flex-end; padding-right: 20px;">
-        <a href="https://github.com/ledlaux/pikoPD" target="_blank" class="github-link">GitHub Repository</a>
+        <a href="https://github.com/ledlaux/picoPdall" target="_blank" class="github-link">GitHub Repository</a>
     </div>
 </nav>
 <!-- <div id="home-page" >
     <div class="panel" style="display: flex; flex-direction: row; align-items: center; justify-content: space-between; gap: 60px; padding: 80px 10%; background: #151515; min-height: 70vh;">
         
         <div style="flex: 1.2; text-align: left; display: flex; flex-direction: column; justify-content: center;">
-            <h1 style="color: var(--accent, #00d1ff); font-size: clamp(2.5rem, 5vw, 4rem); margin: 0; font-weight: 800; line-height: 1.1;">pikoPD</h1>
+            <h1 style="color: var(--accent, #00d1ff); font-size: clamp(2.5rem, 5vw, 4rem); margin: 0; font-weight: 800; line-height: 1.1;">picoPdall</h1>
             <p style="color: #999; font-size: 1.25rem; line-height: 1.6; margin: 25px 0; max-width: 550px;">
                 The ultimate bridge between Pure Data and Raspberry Pi hardware. High-performance audio meets seamless GPIO integration.
             </p>
@@ -685,7 +685,7 @@
         </div>
         <div style="flex: 1; display: flex; justify-content: flex-end; align-items: center;">
             <div style="width: 100%; max-width: 500px; position: relative;">
-                <img src="main.png" alt="pikoPD hardware interface" 
+                <img src="main.png" alt="picoPdall hardware interface" 
                      style="width: 100%; height: auto; border-radius: 16px; border: 1px solid rgba(255,255,255,0.1); box-shadow: 0 30px 80px rgba(0,0,0,0.8); display: block;">
             </div>
         </div>
@@ -834,13 +834,13 @@
         <div class="content-wrap" style="flex: 1;">
             <div class="panel">
                 <h2>Documentation & Setup</h2>
-                <p>Welcome to the <strong>pikoPD</strong> project hardware configuration tool. Here you can map Pure Data parameters to the Raspberry Pico hardware.</p>
+                <p>Welcome to the <strong>picoPdall</strong> project hardware configuration tool. Here you can map Pure Data parameters to the Raspberry Pico hardware.</p>
                 <h3>Getting Started</h3>
                 <ul style="font-size: 15px; color: #bbb;">
                     <li>Select your board model (Raspberry Pico, Pico W, Zero or Pico 2).</li>
                     <li>Upload your <code>.pd</code> patch to see available parameters or load board.json configuration file.</li>
                     <li>Click a pin on the board and add a component, or drag a parameter tag directly onto a pin.</li>
-                    <li>Export the <code>board.json</code> and place it in the pikoPD folder.</li>
+                    <li>Export the <code>board.json</code> and place it in the picoPdall folder.</li>
                 </ul>
             </div>
             <div class="panel">
@@ -894,7 +894,7 @@
             <div style="flex: 1;">
                 <h2 style="margin-top: 0; color: var(--accent);">About the Developer</h2>
                 <p>I am an independent developer focused on the intersection of music technology and embedded systems.</p>
-                <p><strong>pikoPD</strong> was designed to remove the friction of hardware configuration for musicians and artists.</p>
+                <p><strong>picoPdall</strong> was designed to remove the friction of hardware configuration for musicians and artists.</p>
                 
                 <div style="display: flex; align-items: center; gap: 15px; margin-top: 15px;">
                     <a href="https://www.buymeacoffee.com/ledlaux" target="_blank" style="transition: 0.2s; opacity: 0.9;">
@@ -961,7 +961,7 @@ async function fetchGitHubManual() {
 
     manualLoaded = true;
 
-    const rawUrl = 'https://raw.githubusercontent.com/ledlaux/pikoPD/github-pages/docs/manual.md';
+    const rawUrl = 'https://raw.githubusercontent.com/ledlaux/picoPdall/github-pages/docs/manual.md';
 
     try {
         const response = await fetch(rawUrl);
@@ -1035,7 +1035,7 @@ async function fetchBlogPosts() {
         if (IS_LOCAL_TEST) {
             posts = localFiles;
         } else {
-            const apiUrl = `https://api.github.com/repos/ledlaux/pikoPD/contents/blog/2026`;
+            const apiUrl = `https://api.github.com/repos/ledlaux/picoPdall/contents/blog/2026`;
             const response = await fetch(apiUrl);
             if (!response.ok) throw new Error();
             posts = await response.json();
