@@ -159,7 +159,7 @@ private:
 
     static void render_console(bool showing, const char** names, int num_names) {
         if (!showing) {
-            ssd1306_draw_string(_disp, 12, (_height / 2) - 12, 3, "PikoPD");
+            ssd1306_draw_string(_disp, 12, (_height / 2) - 12, 3, "picoPDall");
             return;
         }
 

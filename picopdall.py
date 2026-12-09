@@ -46,13 +46,13 @@ class PicoUF2Generator:
             return
 
         logo = r"""
-           _  _           _____  _____
-     _ __ (_)| | __  ___ |  __ \|  __ \
-    | '_ \| || |/ / / _ \| |__) | |  | |
-    | |_) | ||   < | (_) |  ___/| |  | |
-    | .__/|_||_|\_\ \___/|_|    |_____/
-    |_|   [hvcc]  RP2040|RP2350  v0.0.6
-        """
+         _             ___    _       _ _
+   _ __ (_) ___ ___   / _ \__| | __ _| | |
+  | '_ \| |/ __/ _ \ / /_)/ _` |/ _` | | |
+  | |_) | | (_| (_) / ___/ (_| | (_| | | |
+  | .__/|_|\___\___/\/    \__,_|\__,_|_|_|
+  |_|     [hvcc]  RP2040|RP2350  v0.0.7
+  """
         print(f"\033[36m{logo}\033[0m")
 
     def progress_status(self, message=None, percent=None, stage=None, color=None):
@@ -733,7 +733,7 @@ class PicoUF2Generator:
                 f"-DACTIVE_MODE={mode}",
                 f"-DWIFI_SSID={creds.get('ssid', '')}",
                 f"-DWIFI_PASSWORD={creds.get('password', '')}",
-                f"-DMDNS_NAME={web_config.get('mdns_name', 'pikopd')}",
+                f"-DMDNS_NAME={web_config.get('mdns_name', 'picopdall')}",
                 f"-DOSC_ENABLED={1 if osc_enabled else 0}",
                 f"-DOSC_PORT={web_config.get('osc_port', 8000)}",
                 "-DMIDI_HOST_ENABLED=0",

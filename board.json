@@ -134,7 +134,7 @@
       "active_mode": 0,
       "ap": {
         "mode_id": 0,
-        "ssid": "pikoPD",
+        "ssid": "picoPdall",
         "password": "12345678"
       },
       "sta": {
@@ -142,7 +142,7 @@
         "ssid": "",
         "password": ""
       },
-      "mdns_name": "pikopd",
+      "mdns_name": "picopdall",
       "http_port": 80,
       "osc_enabled": false,
       "osc_port": 8000
