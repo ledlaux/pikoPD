@@ -129,7 +129,7 @@ For now, I've added **Delay** and **Reverb** processing as Master FX, which can 
 Keep the **Master Limiter** enabled, and don't forget to use `[clip~ -1 1]` in your Pd patch before `[dac~]` to keep audio levels safe. This leveling is already handled in the code, but we're here to learn Pure Data, so use this in your patches too!
 
 
-## Default Patch
+## Example Patch 1
 
 Pd patch **heavy.pd** is a simple synthesizer that uses the `[notein]` object and USB MIDI input. 
 
